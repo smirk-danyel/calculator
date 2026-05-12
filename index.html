@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section class="calculator">
+        <h1>Simple Calculator</h1>
+        <textarea id="display" readonly>0</textarea>
+        <div class="keys">
+            <button class="action" data-action="clear">C</button>
+            <button class="action" data-action="delete">DEL</button>
+            <button class="operator" data-value="%">%</button>
+            <button class="operator" data-value="/">/</button>
+
+            <button data-value="7">7</button>
+            <button data-value="8">8</button>
+            <button data-value="9">9</button>
+            <button class="operator" data-value="*">*</button>
+
+            <button data-value="4">4</button>
+            <button data-value="5">5</button>
+            <button data-value="6">6</button>
+            <button class="operator" data-value="-">-</button>
+
+            <button data-value="1">1</button>
+            <button data-value="2">2</button>
+            <button data-value="3">3</button>
+            <button class="operator" data-value="+">+</button>
+
+            <button data-value="0">0</button>
+            <button data-value=".">.</button>
+            <button class="equals" data-action="equals">=</button>
+        </div>
+    </section>
+
+    <script>
+        const display = document.querySelector("#display");
+        const keys = document.querySelector(".keys");
+
+        function appendValue(value) {
+            if (display.value === "0" || display.value === "Error") {
+                display.value = value;
+                return;
+            }
+            display.value += value;
+        }
+
+        function calculate() {
+            try {
+                const result = eval(display.value);
+                if (typeof result === "number" && !Number.isNaN(result) && Number.isFinite(result)) {
+                    display.value = String(result);
+                } else {
+                    display.value = "Error";
+                }
+            } catch (error) {
+                display.value = "Error";
+            }
+        }
+
+        keys.addEventListener("click", (event) => {
+            const button = event.target.closest("button");
+            if (!button) return;
+
+            const { value, action } = button.dataset;
+
+            if (value) {
+                appendValue(value);
+                return;
+            }
+
+            if (action === "clear") {
+                display.value = "0";
+                return;
+            }
+
+            if (action === "delete") {
+                if (display.value.length <= 1 || display.value === "Error") {
+                    display.value = "0";
+                } else {
+                    display.value = display.value.slice(0, -1);
+                }
+                return;
+            }
+
+            if (action === "equals") {
+                calculate();
+            }
+        });
+    </script>
+</body>
+</html>
